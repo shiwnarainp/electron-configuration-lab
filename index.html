@@ -264,7 +264,7 @@ button.ob:hover{border-color:var(--accent)}
   <div class="tools">
     <label class="small muted" for="lvlSel">Level</label>
     <select id="lvlSel" aria-label="Proficiency level"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
-    <button class="btn ghost sm" id="speakBtn">Read aloud</button>
+    <button class="btn ghost sm" id="speakBtn" aria-pressed="false">Read aloud: off</button>
     <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
     <button class="btn ghost sm" id="printBtn" type="button" aria-expanded="false">PRINT</button>
         <button class="btn ghost sm" id="themeBtn" aria-label="Color theme: Auto (follows device setting). Click to switch to Light.">Theme: Auto</button>
@@ -768,6 +768,14 @@ function prGo(){const name=document.getElementById('prName').value.trim(),period
  const done=()=>{document.body.classList.remove('printing');if(prev===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prev);window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(!window.matchMedia||!matchMedia('print').matches)done()},500)},60)}
 document.getElementById('printBtn').onclick=()=>{const p=document.getElementById('prPanel');if(p.hidden)prOpen();else prCloseP()};
+
+/* ---------- Read aloud ON/OFF (shared setting: localStorage 'read-aloud') ---------- */
+{let raOn=false;try{raOn=localStorage.getItem('read-aloud')==='on'}catch(e){}const SEL='#speakBtn';
+const raText=()=>{return (typeof SPEAK!=='undefined'&&SPEAK[S.view])||''};
+const raSay=()=>{try{speechSynthesis.cancel();const t=raText();if(t){const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}}catch(e){}};
+const raPaint=()=>document.querySelectorAll(SEL).forEach(b=>{b.textContent='Read aloud: '+(raOn?'on':'off');b.setAttribute('aria-pressed',String(raOn));b.setAttribute('aria-label','Read aloud is '+(raOn?'on':'off')+'. When on, each module is read aloud.')});
+document.addEventListener('click',e=>{const b=e.target.closest(SEL);if(!b)return;e.stopImmediatePropagation();e.preventDefault();raOn=!raOn;try{localStorage.setItem('read-aloud',raOn?'on':'off')}catch(x){}raPaint();if(raOn)raSay();else{try{speechSynthesis.cancel()}catch(x){}}},true);
+const _raShow=show;show=function(k,...r){const pv=S.view;_raShow(k,...r);raPaint();if(raOn&&S.view!==pv)setTimeout(raSay,60)};raPaint();}
 })();
 </script>
 
