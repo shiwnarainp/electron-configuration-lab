@@ -1,4 +1,4 @@
-# Electron Configuration Lab: Build, Arrange, and Discover Electrons
+# Electron Configuration Lesson: Build, Arrange, and Discover Electrons
 
 An interactive lab for 10th-grade New York State Regents Chemistry (NYSSLS HS-PS1-1). Students build electron arrangements, count valence electrons, find periodic patterns, and work up to subshell configurations and orbital diagrams.
 

@@ -6,7 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Electron Configuration Lab</title>
+<title>Electron Configuration Lesson</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,7 +258,7 @@ button.ob:hover{border-color:var(--accent)}
 <header class="top"><div class="wrap">
   <div class="stack" style="gap:6px">
     <p class="eyebrow">Regents Chemistry · Electron arrangement</p>
-    <h1>Electron Configuration Lab</h1>
+    <h1>Electron Configuration Lesson</h1>
     <p class="sub">Build, arrange, and discover electrons: shells like 2-8-1, valence electrons, periodic patterns, and subshells like 1s² 2s² 2p⁶ 3s¹.</p>
   </div>
   <div class="tools">
@@ -671,7 +671,7 @@ function finReport(){const f=S.fin,res=f.res,c=res.filter(Boolean).length,pct=Ma
    <label class="fld" style="max-width:320px" for="finName">Your name (optional)<input id="finName" value="${esc(f.name||'')}" autocomplete="off"></label>
    <div class="row"><button class="btn ghost" id="finCopy">Copy summary</button>${window.self===window.top?'<button class="btn ghost" id="finPrint">Print summary</button>':''}<span class="small" id="finMsg" aria-live="polite"></span></div><textarea id="finText" readonly aria-label="Assessment summary"></textarea>`}
 function summary(){const f=S.fin,res=f.res||[],c=res.filter(Boolean).length;const sk=Object.keys(SKILL).map(k=>{const idx=FQ.map((q,i)=>q.s===k?i:-1).filter(i=>i>=0);return `• ${SKILL[k]}: ${idx.filter(i=>res[i]).length}/${idx.length}`}).join('\n');
-  return `Electron Configuration Lab: assessment summary\nName: ${f.name||'(not entered)'}\nSet: ${f.seed===1?'A':'#'+f.seed}\n\nModules\n${MODS.slice(0,7).map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nScore: ${c}/${res.length} (${res.length?Math.round(c/res.length*100):0}%)\n${sk}\nMissed: ${res.map((r,i)=>r?null:i+1).filter(Boolean).join(', ')||'none'}`}
+  return `Electron Configuration Lesson: assessment summary\nName: ${f.name||'(not entered)'}\nSet: ${f.seed===1?'A':'#'+f.seed}\n\nModules\n${MODS.slice(0,7).map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nScore: ${c}/${res.length} (${res.length?Math.round(c/res.length*100):0}%)\n${sk}\nMissed: ${res.map((r,i)=>r?null:i+1).filter(Boolean).join(', ')||'none'}`}
 function wire_fin(){const f=S.fin;
   $('#finList').addEventListener('input',e=>{const t=e.target;if(t.dataset.fq==null)return;const i=+t.dataset.fq;f.ans[i]=t.type==='radio'?+t.value:t.value;save()});
   $('#finList').addEventListener('change',e=>{const t=e.target;if(t.dataset.fq!=null&&t.type==='radio'){f.ans[+t.dataset.fq]=+t.value;save()}});
